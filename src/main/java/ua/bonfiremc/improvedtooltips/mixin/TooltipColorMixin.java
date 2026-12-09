@@ -29,11 +29,16 @@ public abstract class TooltipColorMixin implements ColorExtractor {
         this.improvedTooltips$setColor(List.of(component));
     }
 
-    //? if >=26.3 {
-    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V", at = @At("HEAD"))
-    public void improvedTooltips$getColor(Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+    //? if >=26.4 {
+    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V", at = @At("HEAD"))
+    public void improvedTooltips$getColor(Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, CallbackInfo ci) {
         this.improvedTooltips$setColor(texts);
     }
+    //}? else if >=26.3 {
+    /*@Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V", at = @At("HEAD"))
+    public void improvedTooltips$getColor(Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+        this.improvedTooltips$setColor(texts);
+    }*/
     //?} else {
     /*@Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V", at = @At("HEAD"))
     public void improvedTooltips$getColor(Font font, List<Component> texts, Optional<TooltipComponent> optionalImage, int xo, int yo, @Nullable Identifier style, CallbackInfo ci) {

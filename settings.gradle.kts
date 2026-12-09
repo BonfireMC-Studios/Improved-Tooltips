@@ -17,8 +17,8 @@ stonecutter {
         fun obfuscated(vararg versions: String) = versions.forEach { version(it).buildscript("build.obf.gradle.kts") }
 
         obfuscated("1.21.1", "1.21.4", "1.21.10", "1.21.11")
-        versions("26.1", "26.2", "26.3")
-        vcsVersion = "26.3"
+        versions("26.1", "26.2", "26.3", "26.4")
+        vcsVersion = "26.4"
     }
 }
 

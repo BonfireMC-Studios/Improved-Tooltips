@@ -19,9 +19,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.bonfiremc.improvedtooltips.component.client.ClientTooltipBase;
 *///?}
-//? if >=1.21.6 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?} else if >=1.21.2 {
+//? if >= 26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else if >=1.21.6 {
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+*///?} else if >=1.21.2 {
 /*import net.minecraft.client.renderer.RenderType;
 import java.util.function.Function;
 *///?}
@@ -37,14 +39,16 @@ public class TooltipRenderUtilMixin {
     @Final
     private static Identifier FRAME_SPRITE;
 
-    //? if >=26.1 {
-    @Redirect(method = "extractTooltipBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-    //?} else if >=1.21.6 {
+    //? if >=26.4 {
+    @Redirect(method = "extractTooltipBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    //?} else if >=26.1 {
+     /*@Redirect(method = "extractTooltipBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    *///?} else if >=1.21.6 {
     /*@Redirect(method = "renderTooltipBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     *///?} else
     //@Redirect(method = "renderTooltipBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Ljava/util/function/Function;Lnet/minecraft/resources/Identifier;IIII)V"))
     //? if >=1.21.6 {
-    private static void improvedTooltips$changeTooltipColor(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height) {
+    private static void improvedTooltips$changeTooltipColor(GuiGraphicsExtractor instance, /*? if >= 26.4 {*/GuiPipeline/*?} else {*//*RenderPipeline*//*?}*/ renderPipeline, Identifier location, int x, int y, int width, int height) {
     //?} else
     //private static void improvedTooltips$changeTooltipColor(GuiGraphicsExtractor instance, Function<Identifier, RenderType> renderPipeline, Identifier location, int x, int y, int width, int height) {
         if (ITConfig.instance().coloredTooltips && instance instanceof ColorExtractor extractor && improvedTooltips$isDefaultTooltip(location)) {

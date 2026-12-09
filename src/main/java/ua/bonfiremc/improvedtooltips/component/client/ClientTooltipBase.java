@@ -7,9 +7,11 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-//? if >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
-//?} else if >=1.21.2 {
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else if >=1.21.6 {
+ /*import net.minecraft.client.renderer.RenderPipelines;
+*///?} else if >=1.21.2 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?} else {
 /*import com.mojang.blaze3d.systems.RenderSystem;
@@ -64,7 +66,7 @@ public abstract class ClientTooltipBase implements ClientTooltipComponent {
 
     public static void sprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int w, int h) {
         //? if >=1.21.6 {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h);
+        graphics.blitSprite(/*? if >= 26.4 {*/GuiPipeline.TEXTURED/*?} else {*//*RenderPipelines.GUI_TEXTURED*//*?}*/, sprite, x, y, w, h);
         //?} else if >=1.21.2 {
         /*graphics.blitSprite(RenderType::guiTextured, sprite, x, y, w, h);
         *///?} else
@@ -73,7 +75,7 @@ public abstract class ClientTooltipBase implements ClientTooltipComponent {
 
     public static void sprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y, int w, int h, int color) {
         //? if >=1.21.6 {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h, color);
+        graphics.blitSprite(/*? if >= 26.4 {*/GuiPipeline.TEXTURED/*?} else {*//*RenderPipelines.GUI_TEXTURED*//*?}*/, sprite, x, y, w, h, color);
         //?} else if >=1.21.2 {
         /*graphics.blitSprite(RenderType::guiTextured, sprite, x, y, w, h, color);
         *///?} else {
@@ -85,7 +87,7 @@ public abstract class ClientTooltipBase implements ClientTooltipComponent {
 
     public static void sprite(GuiGraphicsExtractor graphics, TextureAtlasSprite sprite, int x, int y, int w, int h) {
         //? if >=1.21.6 {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h);
+        graphics.blitSprite(/*? if >= 26.4 {*/GuiPipeline.TEXTURED/*?} else {*//*RenderPipelines.GUI_TEXTURED*//*?}*/, sprite, x, y, w, h);
         //?} else if >=1.21.2 {
         /*graphics.blitSprite(RenderType::guiTextured, sprite, x, y, w, h);
         *///?} else
